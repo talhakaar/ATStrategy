@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Tariq — Instagram Content Strategy</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  background: #FBFBFD;
+  color: #1D1D1F;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.root { max-width: 880px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+/* HERO */
+.hero { padding-bottom: 2.5rem; border-bottom: 1px solid #E5E5EA; margin-bottom: 3rem; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #AEAEB2; margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.75rem; }
+.hero p { font-size: 16px; color: #6E6E73; line-height: 1.7; max-width: 580px; }
+
+/* SECTION */
+.section { margin-bottom: 3.5rem; }
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #AEAEB2; margin-bottom: 1.25rem; padding-bottom: 0.6rem;
+  border-bottom: 1px solid #F2F2F7;
+}
+
+/* FORMAT RATIO */
+.ratio-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.ratio-label { font-size: 13px; color: #6E6E73; width: 140px; flex-shrink: 0; }
+.ratio-track { flex: 1; height: 7px; background: #F2F2F7; border-radius: 4px; overflow: hidden; }
+.ratio-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+.ratio-pct { font-size: 13px; font-weight: 500; color: #1D1D1F; width: 34px; text-align: right; flex-shrink: 0; }
+
+/* PILLAR GRID */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #E5E5EA;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1px;
+}
+
+.pillar {
+  background: #FFFFFF;
+  padding: 1.4rem 1.5rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+.pillar:hover { background: #F9F9FB; }
+.pillar.active { background: #F5F5F7; }
+
+.pillar-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.9rem; }
+.pillar-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pillar-freq { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+.pillar-name { font-size: 15px; font-weight: 600; margin-bottom: 0.3rem; letter-spacing: -0.01em; }
+.pillar-hook { font-size: 12px; color: #6E6E73; line-height: 1.55; }
+
+/* DETAIL PANEL */
+.pillar-detail {
+  display: none;
+  background: #F5F5F7;
+  border-radius: 0 0 14px 14px;
+  padding: 2rem 2rem 1.75rem;
+  margin-bottom: 2.5rem;
+  border: 1px solid #E5E5EA;
+  border-top: none;
+  animation: fadeIn 0.2s ease;
+}
+.pillar-detail.open { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+.detail-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.25rem; }
+.detail-col-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #AEAEB2; margin-bottom: 0.75rem; }
+
+.li { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 0.6rem; }
+.dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+.li-text { font-size: 13px; color: #3A3A3C; line-height: 1.6; }
+
+.example-stack { display: flex; flex-direction: column; gap: 8px; }
+.example-card { background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 10px; padding: 0.85rem 1rem; }
+.ex-format { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #AEAEB2; margin-bottom: 4px; }
+.ex-text { font-size: 13px; color: #1D1D1F; line-height: 1.55; }
+.ex-cap { font-size: 11px; color: #AEAEB2; margin-top: 5px; font-style: italic; }
+
+.why-box { background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 10px; padding: 1rem 1.25rem; }
+.why-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #AEAEB2; margin-bottom: 5px; }
+.why-text { font-size: 13px; color: #3A3A3C; line-height: 1.65; }
+
+/* WEEKLY CADENCE */
+.cadence { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.day-col { display: flex; flex-direction: column; gap: 6px; }
+.day-name { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #AEAEB2; text-align: center; padding-bottom: 8px; border-bottom: 1px solid #F2F2F7; }
+.day-post { border-radius: 8px; padding: 8px 6px; font-size: 10px; line-height: 1.4; text-align: center; font-weight: 600; }
+.day-rest { border-radius: 8px; padding: 8px 6px; font-size: 10px; color: #C7C7CC; text-align: center; background: transparent; border: 1px dashed #E5E5EA; }
+
+/* RULES */
+.rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rule-card { background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 1.1rem 1.25rem; }
+.rule-title { font-size: 13px; font-weight: 600; color: #1D1D1F; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+.rule-body { font-size: 12px; color: #6E6E73; line-height: 1.65; }
+
+/* AVOID */
+.avoid-list { background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 1.5rem 1.75rem; }
+.avoid-item { display: flex; gap: 10px; align-items: flex-start; padding: 0.8rem 0; border-bottom: 1px solid #F2F2F7; }
+.avoid-item:last-child { border-bottom: none; }
+.avoid-dot { width: 18px; height: 18px; border-radius: 50%; background: #FCEBEB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.avoid-body { font-size: 13px; color: #3A3A3C; line-height: 1.65; }
+.avoid-body strong { color: #1D1D1F; font-weight: 600; display: block; margin-bottom: 2px; }
+
+.hint { font-size: 12px; color: #AEAEB2; font-style: italic; margin-top: 0.6rem; }
+
+/* FOOTER */
+.footer { text-align: center; font-size: 11px; color: #C7C7CC; padding-top: 2rem; letter-spacing: 0.04em; border-top: 1px solid #F2F2F7; margin-top: 2rem; }
+
+@media (max-width: 600px) {
+  .pillar-grid { grid-template-columns: 1fr 1fr; }
+  .detail-two { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .cadence { gap: 4px; }
+  .day-post, .day-rest { font-size: 9px; padding: 6px 3px; }
+}
+</style>
+</head>
+<body>
+<div class="root">
+
+  <div class="hero">
+    <div class="eyebrow">Ali Tariq · @alitariqmusic · Instagram Content Strategy 2026</div>
+    <h1>Beyond the music drop.<br>Build a person, not just an artist.</h1>
+    <p>Ali has 109K followers and 97 posts. The account exists to announce music. That's the problem. People follow artists they feel they <em>know</em> — not just artists whose songs they've heard. This strategy fixes that.</p>
+  </div>
+
+  <!-- FORMAT ALLOCATION -->
+  <div class="section">
+    <div class="section-label">Content format allocation — weekly target</div>
+    <div class="ratio-row">
+      <span class="ratio-label">Reels</span>
+      <div class="ratio-track"><div class="ratio-fill" style="width:38%; background:#1D1D1F;"></div></div>
+      <span class="ratio-pct">38%</span>
+    </div>
+    <div class="ratio-row">
+      <span class="ratio-label">Carousels</span>
+      <div class="ratio-track"><div class="ratio-fill" style="width:25%; background:#3A3A3C;"></div></div>
+      <span class="ratio-pct">25%</span>
+    </div>
+    <div class="ratio-row">
+      <span class="ratio-label">Single photos</span>
+      <div class="ratio-track"><div class="ratio-fill" style="width:20%; background:#6E6E73;"></div></div>
+      <span class="ratio-pct">20%</span>
+    </div>
+    <div class="ratio-row">
+      <span class="ratio-label">Music / release promo</span>
+      <div class="ratio-track"><div class="ratio-fill" style="width:10%; background:#AEAEB2;"></div></div>
+      <span class="ratio-pct">10%</span>
+    </div>
+    <div class="ratio-row">
+      <span class="ratio-label">Stories / polls</span>
+      <div class="ratio-track"><div class="ratio-fill" style="width:7%; background:#D1D1D6;"></div></div>
+      <span class="ratio-pct">7%</span>
+    </div>
+    <p class="hint">Only 10% of posts should be direct music promotion. The rest builds the relationship that makes people stream, share, and stay.</p>
+  </div>
+
+  <!-- PILLARS -->
+  <div class="section">
+    <div class="section-label">6 content pillars — tap to expand</div>
+
+    <div class="pillar-grid" id="pillarGrid">
+
+      <div class="pillar" data-id="0">
+        <div class="pillar-top">
+          <div class="pillar-icon" style="background:#F0F7FF;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="#0071E3" stroke-width="1.5"/><path d="M8 5.5V8l1.5 1.5" stroke="#0071E3" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="pillar-freq" style="background:#F0F7FF; color:#0071E3;">3× / week</span>
+        </div>
+        <div class="pillar-name">The Making Of</div>
+        <div class="pillar-hook">Raw process. Studio walls, unfinished demos, the moment before a take.</div>
+      </div>
+
+      <div class="pillar" data-id="1">
+        <div class="pillar-top">
+          <div class="pillar-icon" style="background:#F0FBF5;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M3 8h7M3 12h5" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="pillar-freq" style="background:#F0FBF5; color:#1D9E75;">2× / week</span>
+        </div>
+        <div class="pillar-name">The Writer's Room</div>
+        <div class="pillar-hook">Lines, fragments, half-finished thoughts. The inside of a songwriter's mind.</div>
+      </div>
+
+      <div class="pillar" data-id="2">
+        <div class="pillar-top">
+          <div class="pillar-icon" style="background:#FFF8F0;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="#BA7517" stroke-width="1.5"/><path d="M3 14c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="pillar-freq" style="background:#FFF8F0; color:#BA7517;">2× / week</span>
+        </div>
+        <div class="pillar-name">A Life Worth Living</div>
+        <div class="pillar-hook">The ordinary stuff he actually cares about. Coffee. Karachi. What he reads.</div>
+      </div>
+
+      <div class="pillar" data-id="3">
+        <div class="pillar-top">
+          <div class="pillar-icon" style="background:#F5F0FF;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 8a5 5 0 1 0 5.83-4.91" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round"/><path d="M13 3l-2 2 2 2" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="pillar-freq" style="background:#F5F0FF; color:#534AB7;">1× / week</span>
+        </div>
+        <div class="pillar-name">What I'm Listening To</div>
+        <div class="pillar-hook">Music taste as personality. The tracks and artists that shaped who he is.</div>
+      </div>
+
+      <div class="pillar" data-id="4">
+        <div class="pillar-top">
+          <div class="pillar-icon" style="background:#FFF0EC;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><polygon points="8,2 10,6 14,6.5 11,9.5 11.8,14 8,12 4.2,14 5,9.5 2,6.5 6,6" stroke="#D85A30" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <span class="pillar-freq" style="background:#FFF0EC; color:#D85A30;">1× / week</span>
+        </div>
+        <div class="pillar-name">Behind the Award</div>
+        <div class="pillar-hook">Credibility storytelling — Nescafe Basement, Lux Style, the journey not the trophy.</div>
+      </div>
+
+      <div class="pillar" data-id="5">
+        <div class="pillar-top">
+          <div class="pillar-icon" style="background:#FFF0F6;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2C4.68 2 2 4.24 2 7c0 1.64.85 3.1 2.18 4.05L3.5 14l2.9-1.49C7 12.84 7.49 13 8 13c3.32 0 6-2.24 6-5s-2.68-5-6-5z" stroke="#993556" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="pillar-freq" style="background:#FFF0F6; color:#993556;">1× / week</span>
+        </div>
+        <div class="pillar-name">Fan in the Loop</div>
+        <div class="pillar-hook">Make fans feel like insiders. DMs, questions, album teases, community moments.</div>
+      </div>
+
+    </div>
+    <p class="hint">Tap any pillar to see what to make, how to make it, and real post examples.</p>
+
+    <!-- DETAIL PANELS (outside grid) -->
+    <div class="pillar-detail" id="detail-0">
+      <div class="detail-two">
+        <div>
+          <div class="detail-col-label">What to post</div>
+          <div class="li"><div class="dot" style="background:#0071E3;"></div><div class="li-text">30–60 sec Reel of a guitar loop being built in Logic — no voiceover, just the sound evolving. Text overlay at the end: "track 3 started here."</div></div>
+          <div class="li"><div class="dot" style="background:#0071E3;"></div><div class="li-text">Photo carousel: the studio desk at 2am — coffee, cables, notebook with crossed-out lyrics. No caption needed.</div></div>
+          <div class="li"><div class="dot" style="background:#0071E3;"></div><div class="li-text">Reel: first vocal take vs final take of the same line side by side. Fans understand growth — this performs exceptionally well.</div></div>
+          <div class="li"><div class="dot" style="background:#0071E3;"></div><div class="li-text">The rejected ideas. A chord progression that didn't make the cut. The verse that became a bridge.</div></div>
+          <div class="li"><div class="dot" style="background:#0071E3;"></div><div class="li-text">Mixing session — hands on board, headphones on, deep in it. 15 seconds. No context needed.</div></div>
+        </div>
+        <div>
+          <div class="detail-col-label">Post examples</div>
+          <div class="example-stack">
+            <div class="example-card">
+              <div class="ex-format">Reel · 30 sec</div>
+              <div class="ex-text">Loop builds: acoustic guitar → bass at 10s → hummed vocal melody at 20s. Text overlay fades in: "this started as a voice memo at 3am."</div>
+              <div class="ex-cap">No CTA. Just the moment.</div>
+            </div>
+            <div class="example-card">
+              <div class="ex-format">Carousel · 6 slides</div>
+              <div class="ex-text">Slide 1: blurry dark studio. Slides 2–5: close-ups — lyric sheet with crossings out, guitar pick, takeaway cup, a notebook. Slide 6: "the album is almost done."</div>
+              <div class="ex-cap">Caption: just the date. Nothing else.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">Why this works</div>
+        <div class="why-text">Process content generates saves — the strongest Instagram signal in 2026. It also answers the question every potential fan asks before following: "who is this person actually?" Ali produces everything himself. That's genuinely rare and worth showing. Most musicians outsource production. He doesn't. That's the story.</div>
+      </div>
+    </div>
+
+    <div class="pillar-detail" id="detail-1">
+      <div class="detail-two">
+        <div>
+          <div class="detail-col-label">What to post</div>
+          <div class="li"><div class="dot" style="background:#1D9E75;"></div><div class="li-text">A single lyric line on a plain background — the line that unlocked the whole song. No title, no context. Let it stand alone.</div></div>
+          <div class="li"><div class="dot" style="background:#1D9E75;"></div><div class="li-text">Carousel: the evolution of a song title. "It started as X, became Y, then finally Z." Show the notes app screenshots.</div></div>
+          <div class="li"><div class="dot" style="background:#1D9E75;"></div><div class="li-text">Reel: him writing at a desk — notebook, phone voice memo running, just the act of searching for a word. Raw, no performance.</div></div>
+          <div class="li"><div class="dot" style="background:#1D9E75;"></div><div class="li-text">A question: "what's a line you've heard that stopped you mid-sentence?" — drives comments from the exact audience worth having.</div></div>
+          <div class="li"><div class="dot" style="background:#1D9E75;"></div><div class="li-text">The cut verse. The lyric that didn't make the final track — and a one-line reason why.</div></div>
+        </div>
+        <div>
+          <div class="detail-col-label">Post examples</div>
+          <div class="example-stack">
+            <div class="example-card">
+              <div class="ex-format">Single image</div>
+              <div class="ex-text">"jahan ruka wahin ghar basaane lag gaya tha main" — Ali's handwriting on white paper, photographed flat. Nothing else on the image.</div>
+              <div class="ex-cap">Caption: "some lines write themselves."</div>
+            </div>
+            <div class="example-card">
+              <div class="ex-format">Carousel · 4 slides</div>
+              <div class="ex-text">Slide 1: "the song was called something else for 4 months." Slides 2–3: notes app showing scrapped titles. Slide 4: "then one morning I had the word. Savera."</div>
+              <div class="ex-cap">Caption: blank. Let them sit with it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">Why this works</div>
+        <div class="why-text">Ali's writing quality is genuinely high — Savera's lyrics hold up in isolation. This pillar turns the songwriting into content without giving away the song. It targets the audience that values real writing, which is exactly the audience that streams obsessively, tells others, and stays for years. These are not casual listeners.</div>
+      </div>
+    </div>
+
+    <div class="pillar-detail" id="detail-2">
+      <div class="detail-two">
+        <div>
+          <div class="detail-col-label">What to post</div>
+          <div class="li"><div class="dot" style="background:#BA7517;"></div><div class="li-text">A corner of his room — the shelf, what he's reading, what film is paused. No staging. Just what's actually there.</div></div>
+          <div class="li"><div class="dot" style="background:#BA7517;"></div><div class="li-text">Karachi at a specific time of day — the city shown through his eyes, not a tourist lens. Sea View at 7pm. A dhabba at noon.</div></div>
+          <div class="li"><div class="dot" style="background:#BA7517;"></div><div class="li-text">The food. Breakfast, chai, whatever. No food styling, no plate placement. Just what he actually eats.</div></div>
+          <div class="li"><div class="dot" style="background:#BA7517;"></div><div class="li-text">A slow afternoon photo walk — 6–8 images from one afternoon out. Nothing significant. Just what caught his eye.</div></div>
+          <div class="li"><div class="dot" style="background:#BA7517;"></div><div class="li-text">Handwritten or typed list: "5 things from this week." No music required, no theme. Just honest.</div></div>
+        </div>
+        <div>
+          <div class="detail-col-label">Post examples</div>
+          <div class="example-stack">
+            <div class="example-card">
+              <div class="ex-format">Carousel · 8 slides</div>
+              <div class="ex-text">A slow Sunday in Karachi. Defence. Sea View. A chai stall. His hands around a cup. The afternoon light. No filter. Slightly overexposed. Grain is fine — preferable.</div>
+              <div class="ex-cap">Caption: "Sunday." That's it.</div>
+            </div>
+            <div class="example-card">
+              <div class="ex-format">Single photo</div>
+              <div class="ex-text">3 books stacked on a table. One Urdu poetry. One something unexpected — graphic novel, a management book, whatever he's actually reading. Not a curated shelf.</div>
+              <div class="ex-cap">Caption: "currently somewhere between all three."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">Why this works</div>
+        <div class="why-text">This is the pillar that makes people follow him — not just stream him. The diaspora audience in particular is hungry for someone who feels like home. Karachi shown honestly, without Instagram polish, is more powerful than any promotional post. This is also the content that attracts brand deals — lifestyle content is what brands pay for. It's the most commercially valuable pillar long-term.</div>
+      </div>
+    </div>
+
+    <div class="pillar-detail" id="detail-3">
+      <div class="detail-two">
+        <div>
+          <div class="detail-col-label">What to post</div>
+          <div class="li"><div class="dot" style="background:#534AB7;"></div><div class="li-text">Weekly "what I've had on repeat" — 3–5 songs as a carousel, one honest line about each. Not a review. Just a feeling.</div></div>
+          <div class="li"><div class="dot" style="background:#534AB7;"></div><div class="li-text">Reel: him playing along to a song he loves — guitar, humming, whatever. No editing, no polish. Authenticity over production.</div></div>
+          <div class="li"><div class="dot" style="background:#534AB7;"></div><div class="li-text">A deep cut recommendation most of his audience hasn't heard — builds his credibility as a tastemaker, not just a performer.</div></div>
+          <div class="li"><div class="dot" style="background:#534AB7;"></div><div class="li-text">The song that made him want to make music. With a real story about what it did to him the first time he heard it.</div></div>
+          <div class="li"><div class="dot" style="background:#534AB7;"></div><div class="li-text">Spotify screenshot — the playlist he plays when he's working. No commentary needed.</div></div>
+        </div>
+        <div>
+          <div class="detail-col-label">Post examples</div>
+          <div class="example-stack">
+            <div class="example-card">
+              <div class="ex-format">Carousel · 5 slides</div>
+              <div class="ex-text">Slide 1: "what's been on repeat." Slides 2–5: one song each — cover art and one honest line. "this one hit at 2am." "I've heard this 40 times and still don't fully get it."</div>
+              <div class="ex-cap">Caption: "share yours below." High comment driver.</div>
+            </div>
+            <div class="example-card">
+              <div class="ex-format">Reel · 20 sec</div>
+              <div class="ex-text">Him playing the opening riff of a song he loves — Nusrat, Atif, Jeff Buckley, whoever — then stopping and just saying "this is why I do this." Phone camera, no production.</div>
+              <div class="ex-cap">No caption needed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">Why this works</div>
+        <div class="why-text">Music taste is personality. This pillar attracts followers who haven't heard Ali's music yet but align with his references. A diaspora listener who sees him recommending Jeff Buckley and Ustad Nusrat in the same breath follows immediately — before ever hearing his own songs. It also opens collaboration doors: artists he recommends publicly sometimes notice and reciprocate.</div>
+      </div>
+    </div>
+
+    <div class="pillar-detail" id="detail-4">
+      <div class="detail-two">
+        <div>
+          <div class="detail-col-label">What to post</div>
+          <div class="li"><div class="dot" style="background:#D85A30;"></div><div class="li-text">The real Nescafe Basement story — not the highlight reel. What the week before felt like. What the audition was actually like. The nerves.</div></div>
+          <div class="li"><div class="dot" style="background:#D85A30;"></div><div class="li-text">What the Lux Style Award meant to a self-taught, self-funded kid from Karachi — in his own words, not PR language.</div></div>
+          <div class="li"><div class="dot" style="background:#D85A30;"></div><div class="li-text">How Behka Na happened — ending up in a film, singing with Harshdeep Kaur, before he had a real following. The accident that changed things.</div></div>
+          <div class="li"><div class="dot" style="background:#D85A30;"></div><div class="li-text">Before/after: what his life looked like before Nescafe Basement vs after. Not to brag. To honour the distance.</div></div>
+        </div>
+        <div>
+          <div class="detail-col-label">Post examples</div>
+          <div class="example-stack">
+            <div class="example-card">
+              <div class="ex-format">Carousel · 7 slides</div>
+              <div class="ex-text">Slide 1: "I almost didn't audition for Nescafe Basement." Each slide is one beat of the story — voice note transcribed. Final slide: "I'm glad I did." No embellishment.</div>
+              <div class="ex-cap">Caption: tell the full story here. Long caption is right for this one.</div>
+            </div>
+            <div class="example-card">
+              <div class="ex-format">Single photo</div>
+              <div class="ex-text">Him with the Lux Style Award — but the shot is candid, not posed. He's looking at it, not the camera. Or it's sitting on a table next to something completely ordinary.</div>
+              <div class="ex-cap">Caption: what that night actually felt like. One honest paragraph.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">Why this works</div>
+        <div class="why-text">Ali's institutional credibility — Nescafe Basement, Lux Style, Parey Hut Love — is enormous for this market but most of his current audience doesn't know the full story. This pillar converts passive followers into committed fans by giving them the narrative arc. It also signals to new visitors immediately: this person is serious, recognised, and legitimate. Every artist needs this foundation of credibility content.</div>
+      </div>
+    </div>
+
+    <div class="pillar-detail" id="detail-5">
+      <div class="detail-two">
+        <div>
+          <div class="detail-col-label">What to post</div>
+          <div class="li"><div class="dot" style="background:#993556;"></div><div class="li-text">DM a fan, ask what Savera means to them — screenshot (with permission) and post as a story or carousel. Their words, his platform.</div></div>
+          <div class="li"><div class="dot" style="background:#993556;"></div><div class="li-text">"Send me the Urdu lyric that hit you hardest this year" — question sticker, then reshare the best answers over 24 hours.</div></div>
+          <div class="li"><div class="dot" style="background:#993556;"></div><div class="li-text">Album tease — one line. No title. "track 4 is the one I was scared to release." Let them sit with that for a week.</div></div>
+          <div class="li"><div class="dot" style="background:#993556;"></div><div class="li-text">WhatsApp group chat name screenshot — the album group chat. Blurred messages, just the group name visible. Fans feel like insiders.</div></div>
+          <div class="li"><div class="dot" style="background:#993556;"></div><div class="li-text">"I wrote this song for one specific person. They know who they are." Then say nothing else.</div></div>
+        </div>
+        <div>
+          <div class="detail-col-label">Post examples</div>
+          <div class="example-stack">
+            <div class="example-card">
+              <div class="ex-format">Story series</div>
+              <div class="ex-text">Question sticker: "what were you going through when you first heard Savera?" Share 10–15 responses over 24 hours. No editorial. Just their words. Turns listeners into community.</div>
+              <div class="ex-cap">Follow up the next day with: "all of you. wow."</div>
+            </div>
+            <div class="example-card">
+              <div class="ex-format">Single post</div>
+              <div class="ex-text">Plain text, dark background: "the album has 9 tracks. I deleted 23 others. Sometimes I wonder if I deleted the best ones." Nothing else.</div>
+              <div class="ex-cap">Comments will do the work.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">Why this works</div>
+        <div class="why-text">Comments and shares are the metrics that unlock reach. This pillar is built to generate both. It also creates the sense of community that turns casual listeners into people who tell others — the most powerful distribution channel that exists and it costs nothing. The audience Ali is targeting is educated and emotionally literate. They respond to being trusted with something real.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- WEEKLY CADENCE -->
+  <div class="section">
+    <div class="section-label">Weekly posting cadence</div>
+    <div class="cadence">
+      <div class="day-col">
+        <div class="day-name">Mon</div>
+        <div class="day-post" style="background:#EFF6FF; color:#1D4ED8;">Making Of<br>Reel</div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Tue</div>
+        <div class="day-post" style="background:#F0FBF5; color:#1D6B4E;">Writer's Room<br>Carousel</div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Wed</div>
+        <div class="day-rest">stories<br>only</div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Thu</div>
+        <div class="day-post" style="background:#FFF8EE; color:#92400E;">Life content<br>Photos</div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Fri</div>
+        <div class="day-post" style="background:#EFF6FF; color:#1D4ED8;">Making Of<br>Reel</div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Sat</div>
+        <div class="day-post" style="background:#F5F0FF; color:#4C3D9E;">Listening /<br>Credibility</div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Sun</div>
+        <div class="day-post" style="background:#FFF0F5; color:#7C2D4E;">Fan in<br>the Loop</div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:0.75rem;">7 posts / week is the target. On release weeks, one post swaps to music promo. Wednesday is intentionally light — Stories only: polls, fan reposts, questions. Post time: 8–10pm PKT. Consistent time trains the algorithm.</p>
+  </div>
+
+  <!-- RULES -->
+  <div class="section">
+    <div class="section-label">Non-negotiable rules</div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-title">Never use PR language</div>
+        <div class="rule-body">No "excited to announce", no "thrilled to share", no "out now on all platforms." Ali's captions should read exactly like how he texts. Anything that sounds like it came from a press release gets cut.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-title">Imperfection is the aesthetic</div>
+        <div class="rule-body">Over-produced artist accounts are invisible in 2026. Grain, blur, uneven light, bad angles — if it feels real, it performs. The music should be polished. The Instagram doesn't have to be.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-title">Captions serve the post</div>
+        <div class="rule-body">Some posts need one word. Some need a paragraph. Decide based on what the image demands. The rule: never write a caption to fill space. If a word isn't earning its place, cut it.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-title">Reels hook in the first 2 seconds</div>
+        <div class="rule-body">The strongest hook for Ali's content is sound — not text, not a title card. Start with the music, the guitar, the room ambience. Movement in frame from the first frame. No slow fades, no logo intros.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-title">Post time: 8–10pm PKT</div>
+        <div class="rule-body">Pakistan evening + India evening + UK afternoon overlap is the peak window. Consistency of time trains the algorithm and the audience simultaneously. Late posts miss the window entirely.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-title">Hashtags: 3 max, in comments</div>
+        <div class="rule-body">Pakistani Gen-Z and diaspora audiences read hashtag-heavy captions as corporate. The content finds its audience through quality, not tags. If used, hide them in the first comment — never in the caption itself.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVOID -->
+  <div class="section">
+    <div class="section-label">What to stop doing immediately</div>
+    <div class="avoid-list">
+      <div class="avoid-item">
+        <div class="avoid-dot"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M2 2l4 4M6 2L2 6" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="avoid-body">
+          <strong>Posting only when there's a release</strong>
+          This trains the algorithm to deprioritise the account between releases and treats followers like an ATM — only contacted when something needs to be sold. The audience feels it, even if they can't name it.
+        </div>
+      </div>
+      <div class="avoid-item">
+        <div class="avoid-dot"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M2 2l4 4M6 2L2 6" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="avoid-body">
+          <strong>Static promotional graphics</strong>
+          "Song X out now — link in bio" with a cover art tile gets near-zero reach. The cover art belongs in the music video. As a feed post it signals that the account has nothing to say between releases.
+        </div>
+      </div>
+      <div class="avoid-item">
+        <div class="avoid-dot"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M2 2l4 4M6 2L2 6" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="avoid-body">
+          <strong>Content that requires a full shoot day to produce</strong>
+          The content that performs best for independent artists at this stage costs nothing. A phone camera in the studio at midnight consistently outperforms a styled photo shoot. Production value should live in the music, not the feed.
+        </div>
+      </div>
+      <div class="avoid-item">
+        <div class="avoid-dot"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M2 2l4 4M6 2L2 6" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="avoid-body">
+          <strong>Waiting for the perfect post</strong>
+          Consistency beats perfection on Instagram, always. An imperfect post on Tuesday compounds over time. A perfect post never published does nothing. The quantity builds the account; the quality builds the reputation.
+        </div>
+      </div>
+      <div class="avoid-item">
+        <div class="avoid-dot"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M2 2l4 4M6 2L2 6" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="avoid-body">
+          <strong>Generic "musician content"</strong>
+          Silhouette against sky. Mic-in-hand shot. These say nothing specific about who Ali Tariq is. Every post should be so specific to him that it couldn't belong to anyone else. If another artist could have posted it, it's the wrong post.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Ali Tariq · Instagram Content Strategy · Talhakaar Studio · 2026</div>
+</div>
+
+<script>
+document.querySelectorAll('.pillar').forEach(function(pillar) {
+  pillar.addEventListener('click', function() {
+    var id = this.dataset.id;
+    var detail = document.getElementById('detail-' + id);
+    var isOpen = detail.classList.contains('open');
+
+    document.querySelectorAll('.pillar-detail').forEach(function(d) { d.classList.remove('open'); });
+    document.querySelectorAll('.pillar').forEach(function(p) { p.classList.remove('active'); });
+
+    if (!isOpen) {
+      detail.classList.add('open');
+      this.classList.add('active');
+      setTimeout(function() {
+        detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
+  });
+});
+</script>
+</body>
+</html>
